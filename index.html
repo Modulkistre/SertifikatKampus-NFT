@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCert NFT - Sertifikasi Blockchain</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        :root {
+            --bluyl-100: #fcfebb; 
+            --bluyl-300: #99d6a3; 
+            --bluyl-400: #61bca1; 
+            --bluyl-500: #329ba2; 
+            --bluyl-700: #064e7c; 
+            --bg-main: #060b13;   
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* TEKS GRADASI */
+        .teks-gradasi {
+            background: linear-gradient(90deg, var(--bluyl-100), var(--bluyl-300), var(--bluyl-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* EFEK KACA (GLASSMORPHISM) */
+        .kaca-gelap {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(6, 11, 19, 0.8) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .nav-link {
+            color: #94a3b8 !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--bluyl-300) !important;
+        }
+
+        /* TOMBOL KUSTOM */
+        .btn-wallet {
+            background: linear-gradient(135deg, var(--bluyl-500), var(--bluyl-700));
+            color: #ffffff;
+            border: 1px solid rgba(97, 188, 161, 0.3);
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            box-shadow: 0 4px 15px rgba(50, 155, 162, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-wallet:hover {
+            background: linear-gradient(135deg, var(--bluyl-400), var(--bluyl-600));
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(50, 155, 162, 0.4);
+        }
+        .btn-outline-glass {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline-glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--bluyl-400);
+            color: #ffffff;
+        }
+
+        /* KARTU NFT & ANIMASI */
+        .kartu-nft {
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: mengambang 5s ease-in-out infinite;
+        }
+        @keyframes mengambang {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .badge-verified {
+            background: rgba(97, 188, 161, 0.15);
+            color: var(--bluyl-300);
+            border: 1px solid rgba(97, 188, 161, 0.3);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+
+        .kartu-fitur {
+            transition: all 0.4s ease;
+            height: 100%;
+            padding: 2rem;
+        }
+        .kartu-fitur:hover {
+            transform: translateY(-8px);
+            border-color: rgba(97, 188, 161, 0.4);
+            box-shadow: 0 10px 25px rgba(50, 155, 162, 0.15);
+        }
+        .angka-langkah {
+            font-size: 3rem;
+            font-weight: 800;
+            opacity: 0.1;
+            background: linear-gradient(180deg, var(--bluyl-100), var(--bluyl-500));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .cahaya-belakang {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--bluyl-500);
+            opacity: 0.15;
+            filter: blur(80px);
+            top: 10%;
+            right: 0;
+            z-index: -1;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="index.html">
+                <i class="fas fa-cube" style="color: var(--bluyl-400);"></i>
+                CampusCert
+            </a>
+            
+            <button class="navbar-toggler shadow-none" style="border: 1px solid rgba(255,255,255,0.2);" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="penerbitan.html">Penerbitan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="verifikasi.html">Verifikasi</a></li>
+                </ul>
+                <div class="d-lg-flex mt-3 mt-lg-0">
+                    <button class="btn btn-wallet w-100" id="btnConnect">
+                        <i class="fas fa-wallet me-2"></i> Hubungkan Wallet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="position-relative d-flex align-items-center" style="min-height: 100vh; padding-top: 100px;">
+        <div class="cahaya-belakang"></div>
+
+        <div class="container">
+            <div class="row align-items-center g-5">
+                
+                <div class="col-lg-6 text-center text-lg-start">
+                    <div class="d-inline-block px-3 py-1 mb-4 rounded-pill" style="background: rgba(97, 188, 161, 0.1); border: 1px solid rgba(97, 188, 161, 0.2);">
+                        <span class="small fw-bold" style="color: var(--bluyl-300);">
+                            <i class="fas fa-shield-alt me-2"></i>Didukung oleh Ethereum (ERC-721)
+                        </span>
+                    </div>
+                    
+                    <h1 class="display-4 fw-bolder mb-4 text-white lh-base">
+                        Sertifikasi Kampus Berbasis <br>
+                        <span class="teks-gradasi">Blockchain NFT</span>
+                    </h1>
+                    
+                    <p class="lead mb-5 text-secondary" style="font-size: 1.1rem;">
+                        Infrastruktur terdesentralisasi untuk menerbitkan, menyimpan, dan memverifikasi sertifikat kegiatan organisasi secara permanen dan anti-pemalsuan.
+                    </p>
+                    
+                    <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                        <a href="penerbitan.html" class="btn-wallet text-center">Terbitkan Aset</a>
+                        <a href="verifikasi.html" class="btn-outline-glass text-center">Verifikasi Data</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="kartu-nft mx-auto" style="max-width: 450px;">
+                        <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+                            <span class="text-white fw-bold fs-5">Sertifikat Digital</span>
+                            <span class="badge-verified"><i class="fas fa-check-circle me-1"></i> VERIFIED</span>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <div class="rounded-pill mb-3" style="height: 12px; width: 40%; background: var(--bluyl-600);"></div>
+                            <div class="rounded-pill mb-3" style="height: 12px; width: 90%; background: rgba(255,255,255,0.2);"></div>
+                            <div class="rounded-pill mb-3" style="height: 12px; width: 70%; background: rgba(255,255,255,0.2);"></div>
+                        </div>
+                        
+                        <div class="p-3 rounded-3 kaca-gelap">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-secondary small font-monospace">Contract ID</span>
+                                <span class="small font-monospace" style="color: var(--bluyl-300);">0x345c...9255</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-secondary small font-monospace">Token Standard</span>
+                                <span class="text-white small font-monospace px-2 py-1 rounded" style="background: rgba(0,0,0,0.5);">ERC-721</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-5 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+            <div class="row mb-5 text-center text-lg-start">
+                <div class="col-12">
+                    <h2 class="fw-bolder text-white">Alur Sistem Terintegrasi</h2>
+                    <p class="text-secondary">Proses transparan dari input data hingga distribusi NFT.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="kaca-gelap kartu-fitur position-relative">
+                        <span class="angka-langkah">01</span>
+                        <div class="mb-4">
+                            <i class="fas fa-file-signature fs-2" style="color: var(--bluyl-400);"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-3">Input Data Terstruktur</h3>
+                        <p class="text-secondary small mb-0 lh-lg">Masukkan informasi peserta dan detail kegiatan melalui formulir yang terhubung langsung dengan fungsi kontrak pintar (smart contract).</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="kaca-gelap kartu-fitur position-relative">
+                        <span class="angka-langkah">02</span>
+                        <div class="mb-4">
+                            <i class="fas fa-fingerprint fs-2" style="color: var(--bluyl-400);"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-3">Otorisasi Kriptografi</h3>
+                        <p class="text-secondary small mb-0 lh-lg">Konfirmasi transaksi penerbitan sertifikat secara aman menggunakan MetaMask atau dompet Web3 yang kompatibel.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="kaca-gelap kartu-fitur position-relative">
+                        <span class="angka-langkah">03</span>
+                        <div class="mb-4">
+                            <i class="fas fa-globe-americas fs-2" style="color: var(--bluyl-400);"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-3">Verifikasi Publik</h3>
+                        <p class="text-secondary small mb-0 lh-lg">Sertifikat didistribusikan sebagai aset NFT yang keabsahannya dapat diperiksa oleh siapa saja melalui jaringan blockchain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+    <script src="abi.js"></script> 
+    <script src="web3.js"></script>
+
+</body>
+</html>

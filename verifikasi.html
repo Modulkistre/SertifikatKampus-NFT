@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCert NFT - Verifikasi Sertifikat</title>
+
+```
+<link rel="stylesheet" href="css/bootstrap.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root{
+        --bluyl-100:#fcfebb;
+        --bluyl-300:#99d6a3;
+        --bluyl-400:#61bca1;
+        --bluyl-500:#329ba2;
+        --bluyl-700:#064e7c;
+        --bg-main:#060b13;
+    }
+
+    body{
+        background:var(--bg-main);
+        color:#f8fafc;
+        font-family:'Plus Jakarta Sans',sans-serif;
+        overflow-x:hidden;
+    }
+
+    .teks-gradasi{
+        background:linear-gradient(
+            90deg,
+            var(--bluyl-100),
+            var(--bluyl-300),
+            var(--bluyl-500)
+        );
+
+        -webkit-background-clip:text;
+        background-clip:text;
+        -webkit-text-fill-color:transparent;
+    }
+
+    .kaca-gelap{
+        background:rgba(255,255,255,.03);
+        backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:16px;
+    }
+
+    .navbar{
+        background:rgba(6,11,19,.8)!important;
+        backdrop-filter:blur(10px);
+        -webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .nav-link{
+        color:#94a3b8!important;
+        font-weight:500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+        color:var(--bluyl-300)!important;
+    }
+
+    .btn-wallet{
+        background:linear-gradient(
+            135deg,
+            var(--bluyl-500),
+            var(--bluyl-700)
+        );
+        color:white;
+        border:none;
+        font-weight:600;
+        border-radius:10px;
+        padding:.75rem 1.5rem;
+        transition:.3s;
+    }
+
+    .btn-wallet:hover{
+        transform:translateY(-2px);
+        color:white;
+    }
+
+    .form-control{
+        background:rgba(255,255,255,.05);
+        border:1px solid rgba(255,255,255,.08);
+        color:white;
+    }
+
+    .form-control:focus{
+        background:rgba(255,255,255,.05);
+        border-color:var(--bluyl-400);
+        color:white;
+        box-shadow:none;
+    }
+
+    .form-control::placeholder{
+        color:#64748b;
+    }
+
+    .cahaya-belakang{
+        position:absolute;
+        width:450px;
+        height:450px;
+        background:var(--bluyl-500);
+        opacity:.15;
+        filter:blur(90px);
+        top:0;
+        right:0;
+        border-radius:50%;
+        z-index:-1;
+    }
+
+    .status-valid{
+        background:rgba(97,188,161,.15);
+        color:var(--bluyl-300);
+        border:1px solid rgba(97,188,161,.3);
+        padding:.45rem 1rem;
+        border-radius:999px;
+        font-size:.85rem;
+        font-weight:700;
+    }
+
+    #resultContainer{
+        display:none;
+    }
+
+    .preview-box{
+        background:rgba(255,255,255,.03);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:12px;
+        min-height:320px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+    }
+
+    .preview-box img{
+        max-height:300px;
+        width:auto;
+    }
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+    <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="fas fa-cube" style="color:var(--bluyl-400);"></i>
+        CampusCert
+    </a>
+
+    <button class="navbar-toggler shadow-none"
+            style="border:1px solid rgba(255,255,255,.2);"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+        <i class="fas fa-bars text-white"></i>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav mx-auto gap-2">
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">Beranda</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="penerbitan.html">Penerbitan</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" href="verifikasi.html">Verifikasi</a>
+            </li>
+        </ul>
+
+        <div class="d-lg-flex mt-3 mt-lg-0">
+            <button class="btn btn-wallet w-100" id="btnConnect">
+                <i class="fas fa-wallet me-2"></i>
+                Hubungkan Wallet
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+</nav>
+
+<section class="position-relative py-5" style="padding-top:140px;">
+<div class="cahaya-belakang"></div>
+
+<div class="container text-center">
+
+    <div class="d-inline-block px-3 py-1 mb-4 rounded-pill"
+         style="
+         background:rgba(97,188,161,.1);
+         border:1px solid rgba(97,188,161,.2);">
+
+        <span class="small fw-bold"
+              style="color:var(--bluyl-300);">
+
+            <i class="fas fa-shield-check me-2"></i>
+            Blockchain Verification
+
+        </span>
+
+    </div>
+
+    <h1 class="display-5 fw-bold text-white mb-3">
+        Verifikasi
+        <span class="teks-gradasi">
+            Sertifikat NFT
+        </span>
+    </h1>
+
+    <p class="text-secondary col-lg-7 mx-auto">
+        Periksa keaslian sertifikat langsung dari blockchain Ethereum
+        menggunakan Token ID NFT.
+    </p>
+
+</div>
+
+</section>
+
+<section class="pb-5">
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="kaca-gelap p-4 p-md-5 mb-4">
+
+                <h4 class="fw-bold mb-3">
+                    Cari Sertifikat
+                </h4>
+
+                <p class="text-secondary small mb-4">
+                    Masukkan Token ID untuk melihat data yang tersimpan
+                    di blockchain.
+                </p>
+
+                <div class="input-group input-group-lg">
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="tokenIDInput"
+                        placeholder="Contoh: 1">
+
+                    <button
+                        class="btn btn-wallet"
+                        type="button"
+                        id="btnCek">
+
+                        <i class="fas fa-search me-2"></i>
+                        Verifikasi
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                class="kaca-gelap p-4 p-md-5"
+                id="resultContainer">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <h4 class="fw-bold m-0">
+                        Hasil Verifikasi
+                    </h4>
+
+                    <span class="status-valid">
+                        ✓ VERIFIED
+                    </span>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-5">
+
+                        <div class="preview-box">
+
+                            <img
+                                id="previewSertifikat"
+                                src=""
+                                alt="Sertifikat NFT">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-7">
+
+                        <div class="mb-4">
+                            <small class="text-secondary">
+                                Nama Pemilik
+                            </small>
+
+                            <div
+                                id="outNama"
+                                class="fw-semibold fs-4">
+                                -
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <small class="text-secondary">
+                                Nama Kegiatan
+                            </small>
+
+                            <div
+                                id="outKegiatan"
+                                class="fw-semibold">
+                                -
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <small class="text-secondary">
+                                Tanggal Terbit
+                            </small>
+
+                            <div
+                                id="outTanggal"
+                                class="fw-semibold">
+                                -
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-3 rounded"
+                            style="
+                            background:rgba(0,0,0,.25);
+                            border:1px solid rgba(255,255,255,.05);">
+
+                            <small class="text-secondary">
+                                Status Blockchain
+                            </small>
+
+                            <div class="fw-bold mt-1"
+                                 style="color:var(--bluyl-300);">
+                                ERC-721 • VALID • IMMUTABLE
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+
+<script src="abi.js"></script>
+
+<script src="web3.js"></script>
+
+</body>
+</html>

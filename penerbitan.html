@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCert NFT - Penerbitan Sertifikat</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        :root{
+            --bluyl-100:#fcfebb;
+            --bluyl-300:#99d6a3;
+            --bluyl-400:#61bca1;
+            --bluyl-500:#329ba2;
+            --bluyl-700:#064e7c;
+            --bg-main:#060b13;
+        }
+
+        body{
+            background-color:var(--bg-main);
+            color:#f8fafc;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            overflow-x:hidden;
+        }
+
+        .teks-gradasi{
+            background:linear-gradient(
+                90deg,
+                var(--bluyl-100),
+                var(--bluyl-300),
+                var(--bluyl-500)
+            );
+            -webkit-background-clip:text;
+            background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .kaca-gelap{
+            background:rgba(255,255,255,.03);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:16px;
+        }
+
+        .navbar{
+            background:rgba(6,11,19,.8)!important;
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,.05);
+        }
+
+        .nav-link{
+            color:#94a3b8!important;
+            font-weight:500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active{
+            color:var(--bluyl-300)!important;
+        }
+
+        .btn-wallet{
+            background:linear-gradient(
+                135deg,
+                var(--bluyl-500),
+                var(--bluyl-700)
+            );
+            color:white;
+            border:none;
+            font-weight:600;
+            border-radius:10px;
+            padding:.75rem 1.5rem;
+            transition:.3s;
+        }
+
+        .btn-wallet:hover{
+            transform:translateY(-2px);
+            color:white;
+        }
+
+        .form-control,
+        .form-select{
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+            color:white;
+            padding:14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus{
+            background:rgba(255,255,255,.05);
+            border-color:var(--bluyl-400);
+            color:white;
+            box-shadow:none;
+        }
+
+        .form-control::placeholder{
+            color:#64748b;
+        }
+
+        .form-label{
+            color:#cbd5e1;
+            font-weight:600;
+            margin-bottom:.7rem;
+        }
+
+        .info-card{
+            height:100%;
+            padding:2rem;
+        }
+
+        .info-card i{
+            font-size:2rem;
+            color:var(--bluyl-400);
+        }
+
+        .cahaya-belakang{
+            position:absolute;
+            width:400px;
+            height:400px;
+            background:var(--bluyl-500);
+            opacity:.15;
+            filter:blur(90px);
+            top:0;
+            right:0;
+            z-index:-1;
+            border-radius:50%;
+        }
+
+        .judul-halaman{
+            padding-top:140px;
+            padding-bottom:60px;
+        }
+
+        .form-select {
+        background-color: rgba(255,255,255,.05);
+        color: white;
+        border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .form-select option {
+        background-color: #111827;
+        color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+
+        <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="index.html">
+            <i class="fas fa-cube" style="color:var(--bluyl-400)"></i>
+            CampusCert
+        </a>
+
+        <button class="navbar-toggler shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <i class="fas fa-bars text-white"></i>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="penerbitan.html">Penerbitan</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="verifikasi.html">Verifikasi</a>
+                </li>
+            </ul>
+
+            <div class="d-lg-flex mt-3 mt-lg-0">
+                <button class="btn btn-wallet w-100" id="btnConnect">
+                    <i class="fas fa-wallet me-2"></i>
+                    Hubungkan Wallet
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+<section class="position-relative judul-halaman">
+
+    <div class="cahaya-belakang"></div>
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <div class="d-inline-block px-3 py-1 rounded-pill mb-4"
+                 style="background:rgba(97,188,161,.1);
+                        border:1px solid rgba(97,188,161,.2);">
+
+                <span class="small fw-bold"
+                      style="color:var(--bluyl-300)">
+                    <i class="fas fa-certificate me-2"></i>
+                    NFT Certificate Issuance
+                </span>
+
+            </div>
+
+            <h1 class="display-5 fw-bold text-white mb-3">
+                Penerbitan
+                <span class="teks-gradasi">
+                    Sertifikat NFT
+                </span>
+            </h1>
+
+            <p class="text-secondary col-lg-7 mx-auto">
+                Terbitkan sertifikat kegiatan kampus sebagai aset NFT ERC-721
+                yang aman, transparan, dan dapat diverifikasi secara publik.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="kaca-gelap p-4 p-md-5">
+
+                    <h4 class="fw-bold mb-4">
+                        Formulir Penerbitan
+                    </h4>
+
+                    <form id="formMinting">
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Nama Lengkap Peserta
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="namaLengkap"
+                                placeholder="Masukkan nama peserta"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Nama Kegiatan
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="namaKegiatan"
+                                required>
+
+                                <option selected disabled>
+                                    Pilih kegiatan...
+                                </option>
+
+                                <option>
+                                    Seminar Nasional Web3
+                                </option>
+
+                                <option>
+                                    Workshop Pemrograman Blockchain
+                                </option>
+
+                                <option>
+                                    Pelatihan Desain UI/UX Kampus
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Tanggal Kegiatan
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="tanggalKegiatan"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Wallet Penerima
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="walletPenerima"
+                                placeholder="0x..."
+                                required>
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button
+                                id="btnMint"
+                                type="submit"
+                                class="btn btn-wallet py-3">
+
+                                <i class="fas fa-cube me-2"></i>
+                                Mint NFT Certificate
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="kaca-gelap info-card">
+
+                    <i class="fas fa-shield-check mb-4"></i>
+
+                    <h5 class="fw-bold mb-3">
+                        Informasi Blockchain
+                    </h5>
+
+                    <p class="text-secondary small mb-4">
+                        Data sertifikat akan disimpan sebagai NFT ERC-721
+                        sehingga tidak dapat diubah ataupun dipalsukan.
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <div class="mb-3">
+                        <small class="text-secondary">
+                            Network
+                        </small>
+                        <div class="fw-semibold">
+                            Ethereum Sepolia
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-secondary">
+                            Standard
+                        </small>
+                        <div class="fw-semibold">
+                            ERC-721
+                        </div>
+                    </div>
+
+                    <div>
+                        <small class="text-secondary">
+                            Status
+                        </small>
+                        <div class="fw-semibold text-success">
+                            Ready to Mint
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+<script src="abi.js"></script>
+<script src="web3.js"></script>
+
+</body>
+</html>
